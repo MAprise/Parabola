@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Simulasi Parabola & Meriam</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h2>Simulasi Kinematika: Gerak Parabola & Aerodinamika</h2>
+    
+    <div class="main-container">
+        <div class="canvas-wrapper">
+            <canvas id="simCanvas" width="900" height="450"></canvas>
+        </div>
+        
+        <div class="bottom-panels">
+            
+            <div class="control-panel">
+                <div class="status-group">
+                    <h3 id="statusLabel" style="color: #2980b9;">STATUS: SIAP MENEMBAK</h3>
+                    <button class="btn-play" id="fireBtn" onclick="fireCannon()">TEMBAKKAN MERIAM!</button>
+                    <button class="btn-clear" onclick="clearAll()" style="margin-top: 10px;">Hapus Data & Layar</button>
+                </div>
+                
+                <div class="object-factory">
+                    <h3>Parameter Lingkungan Fisika</h3>
+                    <div class="input-row">
+                        <label>Ketinggian Awal / h (m):</label>
+                        <input type="number" id="inputH" value="50" min="0" onchange="resetCamera()">
+                    </div>
+                    <div class="input-row">
+                        <label>Gravitasi / g (m/s²):</label>
+                        <input type="number" id="inputG" value="9.8" step="0.1" min="0">
+                    </div>
+                    <div class="input-row">
+                        <label>Gesekan Udara (Drag):</label>
+                        <input type="range" id="inputDrag" min="0" max="0.05" step="0.001" value="0.005">
+                    </div>
+                    <div class="input-row" style="margin-top: 10px;">
+                        <label>Permukaan Tanah:</label>
+                        <select id="inputSurface">
+                            <option value="licin">Licin / Keras (Beton)</option>
+                            <option value="rumput" selected>Berumput (Normal)</option>
+                            <option value="kasar">Kasar / Pasir (Lunak)</option>
+                        </select>
+                    </div>
+
+                    <h3 style="margin-top: 15px;">Parameter Proyektil</h3>
+                    <div class="input-row">
+                        <label>Massa Bola (kg):</label>
+                        <input type="number" id="inputM" value="10" min="0" step="1">
+                    </div>
+                    <div class="input-row">
+                        <label>Sudut Elevasi (°):</label>
+                        <input type="number" id="inputAngle" value="45" min="-90" max="90">
+                    </div>
+                    <div class="input-row">
+                        <label>Kecepatan Awal / v (m/s):</label>
+                        <input type="number" id="inputV" value="40" min="0" step="1">
+                    </div>
+                    <div class="input-row">
+                        <label>Tampilkan Lintasan:</label>
+                        <input type="checkbox" id="showTrail" checked>
+                    </div>
+                </div>
+            </div>
+
+            <div class="data-panel">
+                <div class="status-group table-container">
+                    <h3>Tabel Pengamatan (Data Impak)</h3>
+                    <table class="obs-table">
+                        <thead>
+                            <tr>
+                                <th>Shot</th>
+                                <th>Jarak Max (m)</th>
+                                <th>Pantulan</th>
+                                <th>Gaya ke Tanah (N)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="obsTableBody">
+                            </tbody>
+                    </table>
+                </div>
+
+                <div class="status-group" style="margin-top: 15px;">
+                    <h3>Grafik Loncatan (Ketinggian vs Waktu)</h3>
+                    <canvas id="graphCanvas" width="280" height="140"></canvas>
+                    <small style="text-align:center; margin-top:5px; font-size:10px;">
+                        *Grafik melacak ketinggian vertikal dari proyektil aktif.
+                    </small>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

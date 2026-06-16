@@ -1,0 +1,156 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #ecf0f1;
+    color: #2c3e50;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h2 {
+    margin-top: 0;
+    color: #34495e;
+    text-align: center;
+}
+
+.main-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    max-width: 900px;
+}
+
+/* Bingkai Kanvas Bergerigi ala Sketsa */
+.canvas-wrapper {
+    background: #ffffff;
+    padding: 10px;
+    border: 4px dashed #7f8c8d; 
+    border-radius: 4px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+canvas#simCanvas {
+    background-color: #e0f7fa;
+    cursor: crosshair;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 1; 
+    display: block;
+}
+
+.bottom-panels {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    width: 100%;
+}
+
+.control-panel, .data-panel {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #bdc3c7;
+    flex: 1; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    box-sizing: border-box;
+}
+
+.status-group, .object-factory {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+}
+
+h3 {
+    margin-top: 0;
+    font-size: 15px;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 5px;
+    color: #2c3e50;
+}
+
+.input-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.input-row label {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+input[type="number"], select {
+    width: 110px;
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+input[type="range"] {
+    width: 100%;
+    margin-top: 10px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+    color: white;
+}
+
+.btn-play { background-color: #e74c3c; font-size: 16px; }
+.btn-play:hover { background-color: #c0392b; }
+
+.btn-clear { background-color: #7f8c8d; }
+.btn-clear:hover { background-color: #34495e; }
+
+button:active { transform: scale(0.98); }
+
+.table-container {
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+.obs-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    text-align: center;
+    background: #ffffff;
+}
+
+.obs-table th, .obs-table td {
+    border: 1px solid #cbd5e1;
+    padding: 6px 4px;
+}
+
+.obs-table th {
+    background-color: #34495e;
+    color: #ffffff;
+    position: sticky;
+    top: 0;
+}
+
+canvas#graphCanvas {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+    .bottom-panels { flex-direction: column; }
+}
